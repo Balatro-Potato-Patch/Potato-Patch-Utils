@@ -65,35 +65,6 @@ function SMODS.create_mod_badges(obj, badges)
     end
 end
 
-local PotatoPatchUtils_create_UIBox_blind_popup = create_UIBox_blind_popup
-function create_UIBox_blind_popup(blind, discovered, vars)
-    local ret_val = PotatoPatchUtils_create_UIBox_blind_popup(blind, discovered, vars)
-    local obj = blind
-    local target = ret_val.nodes
-
-    local args = { colour = G.C.UI.TEXT_DARK }
-
-    if obj and obj.ppu_team then
-        local str = PotatoPatchUtils.CREDITS.generate_string(obj.ppu_team, 'ppu_team_credit', obj.mod.prefix, obj, args)
-        if str then
-            table.insert(target, str)
-        end
-    end
-    if obj and obj.ppu_artist then
-        local str = PotatoPatchUtils.CREDITS.generate_string(obj.ppu_artist, 'ppu_art_credit', obj.mod.prefix, obj, args)
-        if str then
-            table.insert(target, str)
-        end
-    end
-    if obj and obj.ppu_coder then
-        local str = PotatoPatchUtils.CREDITS.generate_string(obj.ppu_coder, 'ppu_code_credit', obj.mod.prefix, obj, args)
-        if str then
-            table.insert(target, str)
-        end
-    end
-    return ret_val
-end
-
 --#endregion
 
 --#region Developer Objects
